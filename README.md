@@ -1,6 +1,22 @@
 # Bond ETF flows and performance (EC207)
 
-This repository contains the Stata code and reported outputs for the bond ETF paper. The analysis examines return chasing, flow persistence, and subsequent peer-relative returns. The main paper workflow was run in StataSE on December 18, 2026; its exported CSVs match the LaTeX tables at the displayed precision.
+This repository contains the Stata code and reported outputs for *Return Chasing and Subsequent Performance in Bond ETFs*. We use a daily panel of U.S. bond ETFs from January 2016 through October 2026. The main paper workflow was run in StataSE on December 18, 2026; its exported CSVs match the LaTeX tables at the displayed precision.
+
+## Research questions and approach
+
+1. **Do ETFs attract inflows after outperforming category peers?** We regress daily net flow, scaled by prior-day assets, on the preceding 21- or 63-session peer-relative return and yesterday's flow. The regressions include fund controls, ETF fixed effects, and trading-day fixed effects. We check two ways of treating extreme returns and compare investment-grade and high-yield ETFs.
+2. **Do inflows persist?** We compare OLS with an IV specification in which flow at `t-2` instruments flow at `t-1`. The outcomes are current flow and cumulative normalized flow over the next 21 trading sessions. Controls end at `t-3`; both stages include ETF and category-by-day fixed effects. Separately, weekly, monthly, quarterly, and annual regressions relate flow at `t-1` to flow at `t-3`, with controls at `t-4` and ETF and category-by-period fixed effects.
+3. **What happens to relative returns after inflows?** We regress future peer-relative returns on current flow, past peer-relative returns, controls, ETF and day effects. An interaction tests whether inflows strengthen any reversal of past performance. The main daily specifications use Driscoll–Kraay standard errors to account for dependence from overlapping return windows.
+
+## Main findings
+
+- A one-percentage-point higher peer-relative return over the prior 21 sessions predicts 0.0177 percentage points more daily net flow as a share of prior-day assets. The 21-session return-chasing slope is 0.0179 for investment-grade ETFs and 0.0355 for high-yield ETFs in the credit-quality split.
+- Daily flow persistence is positive. On the matched IV sample of 951,801 ETF-days, the first-stage slope is 0.0628 (HAC F = 271.2). The 2SLS slopes are 0.795 for current flow and 10.775 for cumulative flow over the next 21 sessions, versus OLS slopes of 0.0746 and 0.7594. Weekly flow is positively associated with flow two weeks later (0.0811); the two-month estimate is inconclusive (0.0161, p = 0.132); the two-quarter estimate is negative (-0.0786). The annual estimate is also negative but is exploratory.
+- A one-percentage-point higher current normalized flow predicts a 0.0153-percentage-point lower peer-relative return over the next 21 sessions, about 1.5 basis points. Evidence that inflows amplify reversals of past performance is limited.
+
+## Interpretation limits
+
+These are fund-level associations. Net creations and redemptions measure primary-market activity, while many investors trade existing ETF shares in the secondary market. The flow results therefore cannot identify investor imitation or herding directly. The IV estimates require `t-2` flow to affect later flow only through `t-1` flow, conditional on controls and fixed effects. Persistent fund-specific demand, gradual portfolio adjustments, or a direct effect of earlier flow could violate that condition; a strong first stage does not establish instrument validity. The frequency regressions change both the aggregation window and the lag, so they cannot pinpoint when persistence fades. The annual regression has only six outcome years. Finally, weaker returns after inflows are consistent with temporary price pressure, but changing risk exposure, liquidity, or fund-specific news could also explain the pattern.
 
 ## Layout
 
