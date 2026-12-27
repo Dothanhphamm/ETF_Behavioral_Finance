@@ -1,0 +1,10 @@
+*.dta
+*.log
+*.smcl
+*.gph
+.DS_Store
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz

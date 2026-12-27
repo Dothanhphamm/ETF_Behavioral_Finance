@@ -1,0 +1,8 @@
+figure,model,variable,coefficient,se
+return_chasing,M1A21, past21_alt,.0176533958538585,.0021774736
+subsequent_returns,Model1, past21,.0120812566637899,.0016756484
+return_chasing,M1A63, past63_alt,.0081802367980816,.0014672967
+return_chasing,M1_63, past63,.0044728687963094,.001191192
+subsequent_returns,M2AN5, flow_pct,-.0056887984027725,.0014476723
+subsequent_returns,M2AN21, flow_pct,-.0152883677827765,.003835463
+subsequent_returns,M2AN63, flow_pct,-.0228892751081667,.011363202

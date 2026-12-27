@@ -1,0 +1,663 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\setlength{\emergencystretch}{1em}
+
+\title{Return Chasing and Subsequent Performance\\in Bond ETFs}
+\author{Mo'ath Almahasneh and Do Pham}
+\date{Tufts University, EC207, December 2026}
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\section{Introduction}
+
+Net assets in U.S. bond exchange-traded funds (ETFs)
+rose from \$340 billion at year-end 2015 to \$1.76 trillion
+at year-end 2024 \citep{ici2025}. As bond ETFs become
+increasingly important investment vehicles, understanding
+how investors respond to past performance becomes
+particularly relevant. Investors may direct capital toward
+funds with stronger recent performance because they expect
+that performance to persist. Whether these allocations are
+followed by stronger subsequent returns remains an empirical
+question. Using daily Bloomberg data from January 2016 through October 2026, we contribute to the literature by examining return chasing, flow persistence, and subsequent performance jointly in the bond ETF market.
+
+
+We first ask whether bond ETFs that outperform their category peers attract additional net inflows. Investors may extrapolate recent outperformance when choosing funds \citep{sirri}. Comparing ETFs with similar mandates lets us examine this form of return chasing in the bond market, where liquidity can shape how investors respond to performance \citep{goldstein}.
+
+We then ask whether inflows persist and how that relationship varies across frequencies. Investors may glean information from others' choices \citep{banerjee}, which could lead several investors to buy the same funds in succession. A shared response to news could also generate persistent flows. Authorized participants create or redeem ETF shares directly with the fund in the primary market, changing the number of shares outstanding. Secondary-market trades transfer existing shares between investors. Net ETF share creations and redemptions let us track demand at the fund level. On the other hand, identifying imitation directly would require investor-level evidence.
+
+A final question is whether inflows are followed by weaker performance. \citet{lou} develops a mechanism in which flow-induced trading creates temporary price pressure. \citet{dannhauser} document flow-induced pressure in corporate bonds held by ETFs during the 2013 Taper Tantrum. Weaker subsequent performance relative to peers would be consistent with temporary price pressure. Changes in relative risk exposures or liquidity could also generate that pattern.
+
+We find that a one-percentage-point increase in peer-relative returns over the prior 21 trading sessions predicts additional daily net inflows equal to 0.018\% of prior-session assets under management. We also find that higher inflows predict higher flows two weeks later. The two-month estimate is inconclusive, and the two-quarter relationship is negative. The daily instrumental-variables estimates show persistence, and we acknowledge that fund-specific demand can complicate their causal interpretation. Higher inflows also predict modestly weaker subsequent peer-relative returns. The evidence for amplified return reversals is limited.
+
+The rest of the paper is organized as follows. Section~\ref{sec:data} describes the data, the construction of the flow and return measures, and the estimation sample. Section~\ref{sec:results} presents the empirical models and results on return chasing, flow persistence, and subsequent performance. Section~\ref{sec:conclusion} concludes.
+
+\section{Data and Descriptive Statistics}
+\label{sec:data}
+
+The Bloomberg extract contains 3,247,074 observations for 1,149 fixed-income ETFs. We restrict the data to 2,723 NYSE trading sessions and exclude leveraged funds, leaving 3,022,530 ETF-days for 1,110 ETFs. The estimation panels are smaller and unbalanced. Some funds enter or exit during the sample, some fields have missing values, and each model requires its own complete return or flow window. The unit of observation is an ETF-day. The daily net flow measure is
+\begin{equation}
+\text{InFlow}_{i,t}=100\frac{\text{net dollar flow}_{i,t}}{\text{AUM}_{i,t-1}}.
+\end{equation}
+The variable $\text{InFlow}_{i,t}$ is signed and includes both net inflows and net outflows. Reported zero flows remain in the data. Missing flow records remain missing. We winsorize daily normalized flow, turnover, and bid--ask spreads at the first and ninety-ninth percentiles. We use log AUM without winsorization.
+
+We benchmark each ETF against the other funds in its Bloomberg investment category -- which is ultimately based on the ETF's prospectus. On each day, the benchmark is the weighted average of peer returns using the previous session's AUM. We exclude the ETF $i$ from the benchmark and require at least two reporting peers and at least 99\% coverage of eligible peer AUM. We compound the ETF and benchmark returns separately and subtract the latter from the former to obtain the peer-relative returns. Let $\mathrm{Past}_{i,t}^{(h)}$ denote the past $h$ sessions' peer-relative return through $t-1$, and let $\mathrm{Future}_{i,t}^{(f)}$ denote the forward return from $t+1$ through $t+f$. Our main specification, Method A, winsorizes the compounded peer-relative returns at the first and ninety-ninth percentiles. Method B instead winsorizes daily returns at the 0.1st and 99.9th percentiles before compounding. Appendix~\ref{app:etf_benchmark} provides the formal definitions of the peer benchmark, relative return measures, and winsorization procedure.
+
+Table~\ref{tab:summary} describes the matched IV sample of 951,801 ETF-days across 1,003 funds. Daily flows have a median of zero, and 75.3\% of the observations have exactly zero current flow. The concentration at zero makes it harder to infer changes in underlying demand from any single day. We measure forward flow by summing normalized daily flows from $t+1$ through $t+21$ and require reported flows for all 21 sessions. Each day's flow is scaled by its own prior-day AUM. The resulting sum is measured in percentage points of normalized flow. Sample counts for the return regressions are specific to their windows.
+
+\section{Econometric Analysis and Results}
+\label{sec:results}
+
+\subsection{Return chasing}
+
+We estimate the daily flow equation
+\begin{equation}
+\text{InFlow}_{i,t}
+=\alpha_i+\delta_t+\rho\,\text{InFlow}_{i,t-1}
+ +\beta\,\mathrm{Past}_{i,t}^{(h)}
+ +\gamma'\mathrm{Controls}_{i,t-1}+\varepsilon_{i,t},
+\label{eq:chasing}
+\end{equation}
+where $\mathrm{Controls}_{i,t-1}$ includes turnover, bid--ask spread, trailing volatility, and log AUM. ETF fixed effects absorb persistent differences across funds. Trading-day fixed effects absorb shocks common to all ETFs on a date. The coefficient $\beta$ measures the change in normalized flows associated with stronger past relative performance conditional on yesterday's flow and observable fund characteristics. The coefficient $\rho$ measures conditional flow persistence.
+
+We find that past outperformance and lagged flows both predict 
+higher daily net flows under either return-cleaning method and 
+at both lookback horizons. Table~\ref{tab:chasing} reports both 
+sets of coefficients, and Figure~\ref{fig:chasing} plots the 
+relationship between past performance and subsequent flows.
+
+In the 21-session Method A regression, a one-percentage-point 
+increase in peer-relative performance predicts a 
+0.0177-percentage-point increase in daily flow as a share of 
+prior-day AUM. For an ETF with \$100 million in prior-day AUM, 
+this corresponds to approximately \$17,700 in additional daily 
+net flows, holding other factors constant. We also find modest daily flow persistence. A one-percentage-point increase in yesterday's normalized flow predicts a 0.0606-percentage-point increase in today's normalized flow, holding other variables constant.
+
+Although the estimated return-chasing coefficients remain 
+positive across both methods, their magnitudes are sensitive 
+to winsorization. Under Method B, the estimated coefficients 
+are approximately 32\% and 45\% smaller than under Method A 
+for the 21- and 63-session windows, respectively. The positive relationship between past performance and subsequent flows is robust across both methods, although its estimated magnitude depends on how we treat extreme returns.
+
+The return-chasing pattern also appears at lower frequencies. 
+A one-percentage-point increase in previous-month relative 
+performance predicts additional monthly net flows equal to 
+0.3525\% of beginning-of-month AUM. Equation~\eqref{eq:etf_period_flow} in Appendix~\ref{app:etf_flows} defines how we construct normalized flows at lower frequencies.
+
+In the credit-quality split, the 21-session Method A slopes 
+are 0.0179 for investment-grade and 0.0355 for high-yield ETFs 
+($p=0.012$ for equality). The estimated association is nearly 
+twice as large for high-yield ETFs, although this difference 
+is less consistent across specifications using 63-session 
+performance. We test the equality of these coefficients using the Wald statistic in Equation~\eqref{eq:etf_credit_wald}.
+
+\subsection{Instrumental variables and flow persistence}
+
+We use instrumental variables to ask whether the component of yesterday's flow predicted by earlier flow is associated with flow today or with cumulative flow over the next one trading month (or the 21 sessions). In the first stage we regress $\text{InFlow}_{i,t-1}$ on $\text{InFlow}_{i,t-2}$, ETF and category-by-day fixed effects, and controls $\mathrm{Controls}_{i,t-3}$. The past-return and volatility windows run from $t-23$ through $t-3$. Turnover, spread, and log AUM are measured at $t-3$. In the second stage, we regress each outcome on the fitted value of yesterday's flow.
+\begin{equation}
+Y_{it}=\mu_i+\eta_{c(i),t}+\kappa\widehat{\text{InFlow}}_{i,t-1}
+                 +\psi'\mathrm{Controls}_{i,t-3}+e_{it},
+\qquad
+Y_{it}\in\left\{\text{InFlow}_{i,t},\ \sum_{s=1}^{21}\text{InFlow}_{i,t+s}\right\}.
+\label{eq:iv}
+\end{equation}
+Both stages use the same fixed effects, controls, and sample. The reduced form regresses each outcome directly on $\text{InFlow}_{i,t-2}$. With one instrument, the 2SLS coefficient is the reduced-form slope divided by the first-stage slope.
+
+Table~\ref{tab:iv} reports a first-stage coefficient of 0.0628 and a calendar-time HAC $F$ statistic of 271.2. The partial $R^2$ is 0.00385, so the lag's incremental explanatory share is small even though its slope is precisely estimated. We find positive 2SLS coefficients of 0.795 for current flow and 10.775 for cumulative flow over the following 21 trading sessions. Both estimates are statistically significant. In addition, the forward-flow result holds up under several checks. Standard errors increase when we use 126 HAC lags or cluster by ETF, but the estimates remain statistically significant. When we sample one date every 21 trading sessions to reduce overlap between forward-flow windows, the estimate is 9.918 and remains statistically significant.
+
+We find that the 2SLS estimates substantially exceed the
+corresponding OLS estimates of 0.0746 for current flow and
+0.7594 for cumulative forward flow. For current flow, the
+reduced-form coefficient of 0.0499 is nearly as large as
+the first-stage coefficient of 0.0628, resulting in a
+2SLS estimate of 0.795.
+
+A causal interpretation requires that flow at $t-2$ affect
+subsequent flows only through yesterday's flow, conditional
+on the controls and fixed effects. It also requires that
+the instrument be uncorrelated with unobserved determinants
+of subsequent flows. Persistent ETF-specific demand shocks
+could violate this latter assumption. We find that flow at $t-2$ remains positively associated
+with both outcomes after controlling for yesterday's flow.
+Although this finding raises concerns about instrument
+validity, it does not constitute a formal test of the
+exclusion restriction. We therefore interpret the IV
+estimates cautiously. Appendix~\ref{app:iv_exclusion}
+discusses these limitations in greater detail.
+
+\subsection{Flow persistence across frequencies}
+
+We examine whether flow persistence varies across
+frequencies in Table~\ref{tab:frequency} and
+Figure~\ref{fig:frequency}. At each frequency, we regress
+$\text{InFlow}_{i,t-1}$ on $\text{InFlow}_{i,t-3}$,
+controlling for fund characteristics at $t-4$ and
+including ETF and category-by-period fixed effects.
+
+We find that higher weekly net flows predict higher
+net flows two weeks later ($\hat{\rho}=0.0811$).
+The estimated relationship is smaller and statistically
+insignificant at the two-month horizon
+($\hat{\rho}=0.0161$, $p=0.132$) and becomes negative
+at the two-quarter horizon ($\hat{\rho}=-0.0786$).
+The annual estimate is also negative, although inference
+is limited by the availability of only six outcome years.
+
+These results suggest that flow persistence is concentrated
+at shorter horizons. However, because both the aggregation
+window and the lag length vary across specifications,
+we cannot determine precisely when persistence weakens
+or reverses.
+
+\subsection{Flows and subsequent returns}
+
+The forward-return model relates forward performance to past performance and current flows:
+\begin{equation}
+\begin{aligned}
+\mathrm{Future}_{i,t}^{(f)}
+={}&\alpha_i+\delta_t
+ +\beta_1\mathrm{Past}_{i,t}^{(h)}
+ +\beta_2\text{InFlow}_{i,t}\\
+ &+\beta_3\bigl(\mathrm{Past}_{i,t}^{(h)}\times\text{InFlow}_{i,t}\bigr)
+ +\gamma'\mathrm{Controls}_{i,t-1}+u_{i,t}.
+\end{aligned}
+\label{eq:forward}
+\end{equation}
+The specification that omits the interaction estimates a common flow slope. The interactive model tests whether larger inflows make the relationship between past and subsequent returns more negative. At a given flow $\text{InFlow}$, the past-performance slope is $\beta_1+\beta_3\text{InFlow}$, which must be negative to indicate reversal at that flow level. Appendix~\ref{app:etf_slopes} provides the specification without the interaction term and the marginal effects for the model with the interaction term.
+
+Table~\ref{tab:returns} and Figure~\ref{fig:returns} show that a one-percentage-point increase in current normalized flow predicts a reduction of 0.0153 percentage points in the following 21 sessions' peer-relative return, roughly 1.5 basis points. We find a negative common flow slope in all eight daily, weekly, and monthly specifications, with seven significant at the 5\% level. The interaction estimates provide less consistent evidence of reversal amplification. One of the eight is individually significant at the same level. For the daily 21-by-21-session model, the interaction estimate is $-0.00019$ ($p=0.971$).
+
+Since overlapping returns generate strong serial dependence, we use Driscoll--Kraay standard errors in the main daily regressions \citep{driscoll}. The bandwidth determines how many trading-session lags of autocovariance enter the standard-error calculation. In the 21-session return model, increasing the reported bandwidth from 22 to 64 leaves the flow coefficient at $-0.01529$, while its standard error rises from 0.00384 to 0.00464. Replacing day effects with category-by-day effects gives a coefficient of $-0.01692$. The estimated relationship remains statistically significant at the 1\% level. This comparison uses variation across ETFs in the same investment category and session. Fund-specific news or changes in risk composition may still affect both flow and returns, so we interpret these return estimates as predictive.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We examine how past performance relates to capital flows
+and how these flows predict subsequent performance in
+U.S. bond ETFs from 2016 to 2026.
+
+We find that ETFs with stronger recent performance relative
+to their peers attract higher net inflows. A one-percentage-point
+increase in relative performance over the previous 21 trading
+sessions predicts additional daily net inflows equal to
+0.0177\% of prior-day assets under management. The estimated
+relationship is approximately twice as large among high-yield
+ETFs as among investment-grade ETFs.
+
+We also find that fund flows exhibit short-run persistence.
+Higher weekly net flows predict higher net flows two weeks
+later, while the relationship is statistically inconclusive
+at a two-month horizon and negative at a two-quarter horizon.
+The IV estimates indicate substantially greater persistence
+than the OLS estimates. However, persistent fund-specific
+demand may violate the identifying assumptions required
+for a causal interpretation.
+
+Higher net inflows also predict modestly weaker subsequent
+performance. An increase in net flow equal to 1\% of
+prior-day assets predicts a decline of approximately
+1.5 basis points in peer-relative returns over the following
+21 trading sessions. We find little systematic evidence
+that inflows amplify the reversal of past performance.
+
+Taken together, our findings document a pattern in which
+recent outperformance attracts capital, while higher
+net inflows predict weaker subsequent relative returns.
+This pattern is consistent with temporary price pressure,
+although differences in risk exposure, liquidity, and
+investor information may also explain the relationship.
+Aggregate fund flows alone cannot establish whether
+investors imitate one another or respond independently
+to common information.
+
+\clearpage
+\singlespacing
+\begin{thebibliography}{}
+\bibitem[Banerjee(1992)]{banerjee}
+Banerjee, A. V. 1992. A simple model of herd behavior.
+\textit{Quarterly Journal of Economics} 107(3): 797--817.
+\href{https://doi.org/10.2307/2118364}{DOI}.
+
+\bibitem[Dannhauser and Hoseinzade(2022)]{dannhauser}
+Dannhauser, C. D., and S. Hoseinzade. 2022.
+The unintended consequences of corporate bond ETFs: Evidence from the Taper Tantrum.
+\textit{Review of Financial Studies} 35(1): 51--90.
+\href{https://academic.oup.com/rfs/article/35/1/51/6179821}{Publisher page}.
+
+\bibitem[Driscoll and Kraay(1998)]{driscoll}
+Driscoll, J. C., and A. C. Kraay. 1998.
+Consistent covariance matrix estimation with spatially dependent panel data.
+\textit{Review of Economics and Statistics} 80(4): 549--560.
+\href{https://doi.org/10.1162/003465398557825}{DOI}.
+
+\bibitem[Goldstein et al.(2017)Goldstein, Jiang, and Ng]{goldstein}
+Goldstein, I., H. Jiang, and D. T. Ng. 2017.
+Investor flows and fragility in corporate bond funds.
+\textit{Journal of Financial Economics} 126(3): 592--613.
+\href{https://www.sciencedirect.com/science/article/pii/S0304405X17302325}{Publisher page}.
+
+\bibitem[Investment Company Institute(2025)]{ici2025}
+Investment Company Institute. 2025. \textit{2025 Investment Company Fact Book}.
+Figure 4.1, p.~59. \href{https://www.ici.org/system/files/2025-05/2025-factbook.pdf#page=66}{Report}.
+
+\bibitem[Lou(2012)]{lou}
+Lou, D. 2012. A flow-based explanation for return predictability.
+\textit{Review of Financial Studies} 25(12): 3457--3489.
+\href{https://doi.org/10.1093/rfs/hhs103}{DOI}.
+
+\bibitem[Sirri and Tufano(1998)]{sirri}
+Sirri, E. R., and P. Tufano. 1998. Costly search and mutual fund flows.
+\textit{Journal of Finance} 53(5): 1589--1622.
+\href{https://doi.org/10.1111/0022-1082.00066}{DOI}.
+\end{thebibliography}
+
+\pagebreak
+\section*{Disclosure of AI Use}
+We used AI to assist with English grammar checking, table formatting, and coding related to exporting regression tables. We did not use AI to generate the empirical results, choose the econometric specifications, or interpret the findings. The reported estimates come from Stata regressions using the Bloomberg data.
+
+
+\clearpage
+\appendix
+\section*{Appendix}
+\section{Tables and figures}
+
+\begin{table}[h!]
+\centering
+\caption{Summary statistics for the matched IV sample}
+\label{tab:summary}
+\small
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Variable & Mean & SD & P25 & Median & P75 & Observations \\
+\midrule
+Current net flow & 0.1499 & 0.8152 & 0.0000 & 0.0000 & 0.0000 & 951,801 \\
+Net flow at $t-1$ & 0.1499 & 0.8154 & 0.0000 & 0.0000 & 0.0000 & 951,801 \\
+Net flow at $t-2$ & 0.1500 & 0.8160 & 0.0000 & 0.0000 & 0.0000 & 951,801 \\
+Next 21 sessions' net flow & 3.1162 & 5.9288 & 0.0000 & 1.4990 & 5.4323 & 951,801 \\
+Past peer-relative return & 0.0141 & 1.2413 & -0.3808 & 0.0195 & 0.4365 & 951,801 \\
+Forward peer-relative return & 0.0091 & 1.2372 & -0.3888 & 0.0170 & 0.4357 & 948,993 \\
+Turnover & 0.0094 & 0.0162 & 0.0022 & 0.0046 & 0.0093 & 951,801 \\
+Bid--ask spread & 0.1026 & 0.2850 & 0.0126 & 0.0337 & 0.0788 & 951,801 \\
+Trailing volatility & 0.3086 & 0.3926 & 0.1226 & 0.2235 & 0.3727 & 951,801 \\
+Log AUM & 5.6242 & 2.2323 & 3.9675 & 5.4983 & 7.2036 & 951,801 \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} The sample comprises 951,801 ETF-days for 1,003 ETFs on 2,677 NYSE sessions from February 9, 2016 through October 1, 2026. Flow and return measures are in percentage points. Forward flow sums daily AUM-normalized flows. Turnover is a fraction of shares outstanding. Trailing volatility is the standard deviation of daily gross returns expressed as a percentage. Bid--ask spread is shown in Bloomberg's reported units. Source is Bloomberg and authors' Stata calculations.
+\end{minipage}
+\end{table}
+
+\subsection*{Return chasing}
+
+\begin{table}[h!]
+\centering
+\caption{Return chasing in bond ETFs}
+\label{tab:chasing}
+\small
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\multicolumn{5}{l}{\textit{Dependent variable is daily normalized net flow}} \\
+& (1) & (2) & (3) & (4) \\
+& \multicolumn{2}{c}{21-session past return} & \multicolumn{2}{c}{63-session past return} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& Method A & Method B & Method A & Method B \\
+\midrule
+Past relative return & $0.0177$ & $0.0121$ & $0.0082$ & $0.0045$ \\
+& $(0.0022)$ & $(0.0017)$ & $(0.0015)$ & $(0.0012)$ \\
+Lagged flow & $0.0606$ & $0.0609$ & $0.0614$ & $0.0617$ \\
+& $(0.0040)$ & $(0.0040)$ & $(0.0051)$ & $(0.0051)$ \\
+\midrule
+Observations & 974,825 & 974,825 & 938,569 & 938,569 \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} All specifications include ETF and trading-day effects and predetermined controls. Parentheses contain Driscoll--Kraay standard errors. Figure~\ref{fig:chasing} plots the past-performance slopes.
+\end{minipage}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\caption{Past performance and subsequent inflows}
+\label{fig:chasing}
+\includegraphics[width=0.69\linewidth]{figures/return_chasing.pdf}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} The estimates show the change in daily normalized net flow for a one-percentage-point increase in past peer-relative performance. Intervals are 95\% normal intervals based on Driscoll--Kraay standard errors. Windows are in trading sessions. A and B denote the two return-cleaning methods.
+\end{minipage}
+\end{figure}
+
+\clearpage
+\subsection*{Flow persistence}
+
+\begin{table}[h!]
+\centering
+\caption{IV estimates using flow at $t-2$ as the instrument for flow at $t-1$}
+\label{tab:iv}
+\small
+\begin{tabular}{lrr}
+\toprule
+& \multicolumn{2}{c}{Dependent variable} \\
+\cmidrule(lr){2-3}
+& (1) & (2) \\
+& Current flow & Next 21 sessions' flow \\
+\midrule
+OLS                       & 0.07455 & 0.75937 \\
+                          & (0.00362) & (0.02780) \\
+First stage               & 0.06279 & 0.06279 \\
+                          & (0.00381) & (0.00381) \\
+Reduced form              & 0.04992 & 0.67653 \\
+                          & (0.00290) & (0.02571) \\
+2SLS                      & 0.79498 & 10.77473 \\
+                          & (0.04086) & (0.70576) \\
+95\% Anderson--Rubin interval & $[0.719,\,0.880]$ & $[9.512,\,12.312]$ \\
+First-stage HAC $F$       & 271.2 & 271.2 \\
+First-stage partial $R^2$ & 0.00385 & 0.00385 \\
+\midrule
+Controls through $t-3$     & Yes & Yes \\
+ETF fixed effects          & Yes & Yes \\
+Category-by-day fixed effects & Yes & Yes \\
+Observations              & 951,801 & 951,801 \\
+ETFs                      & 1,003 & 1,003 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} Every regression uses the same ETF-days. The first-stage dependent variable is $\text{InFlow}_{i,t-1}$ for both columns. The reduced form uses the instrument $\text{InFlow}_{i,t-2}$ as the regressor. OLS and 2SLS use the $t-1$ flow as the regressor of interest. Parentheses contain calendar-time HAC standard errors using a Bartlett kernel with 22 lags. The forward outcome sums normalized daily flows from $t+1$ through $t+21$. The first-stage and reduced-form slopes and the Anderson--Rubin intervals use the same covariance convention.
+\end{minipage}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Flow predictability across frequencies}
+\label{tab:frequency}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{4}{c}{Dependent variable is $\text{InFlow}_{i,t-1}$} \\
+\cmidrule(lr){2-5}
+& (1) & (2) & (3) & (4) \\
+& Weekly & Monthly & Quarterly & Annual \\
+\midrule
+$\text{InFlow}_{i,t-3}$ & $0.0811$ & $0.0161$ & $-0.0786$ & $-0.2633$ \\
+& $(0.0047)$ & $(0.0106)$ & $(0.0224)$ & $(0.0377)$ \\
+$p$-value & $<0.001$ & $0.1320$ & $0.0011$ & $<0.001$ \\
+First-stage HAC $F$ & $293.5$ & $2.3$ & $12.4$ & $48.8$ \\
+\midrule
+Controls at $t-4$ & Yes & Yes & Yes & Yes \\
+ETF fixed effects & Yes & Yes & Yes & Yes \\
+Category-by-period fixed effects & Yes & Yes & Yes & Yes \\
+Observations & 209,815 & 45,645 & 12,639 & 1,176 \\
+Periods & 561 & 126 & 39 & 6 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} HAC standard errors are in parentheses. Net dollar flows are summed over each period, scaled by beginning-of-period AUM, and expressed as percentages. Controls are peer-relative return, turnover, bid--ask spread, volatility, and log AUM in period $t-4$. Calendar-time HAC uses 26 weekly, six monthly, two quarterly, and one annual lag. Annual inference is exploratory given the six outcome years (2020--2025). Figure~\ref{fig:frequency} plots the slopes and confidence intervals.
+\end{minipage}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\caption{Flow predictability across reporting frequencies}
+\label{fig:frequency}
+\includegraphics[width=\linewidth]{figures/flow_persistence_by_frequency.pdf}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} Points show slopes from regressions of $t-1$ flow on $t-3$ flow, with calendar-time HAC 95\% confidence intervals. Each unit of $t$ is a period at the indicated frequency. The annual estimate, shown with an open marker, uses six outcome years.
+\end{minipage}
+\end{figure}
+
+\clearpage
+\subsection*{Subsequent performance}
+
+\begin{table}[h!]
+\centering
+\caption{Net inflows and subsequent ETF performance}
+\label{tab:returns}
+\small
+\begin{tabular*}{0.92\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\multicolumn{4}{l}{\textit{Dependent variable is forward peer-relative return, Method A}} \\
+& (5) & (6) & (7) \\
+Past / forward sessions & 21 / 5 & 21 / 21 & 63 / 63 \\
+\midrule
+Common flow slope & $-0.0057$ & $-0.0153$ & $-0.0229$ \\
+\quad $p$-value & $<0.001$ & $<0.001$ & $0.044$ \\
+Past return $\times$ flow & $0.00134$ & $-0.00019$ & $-0.00473$ \\
+\quad $p$-value & $0.502$ & $0.971$ & $0.431$ \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} Results are from the presentation regressions. All specifications include ETF and trading-day effects and predetermined controls. The columns report selected daily horizons. Each column reports the flow slope from the model without the interaction and the interaction slope from the model that includes it. Figure~\ref{fig:returns} plots the common flow slopes.
+\end{minipage}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\caption{Net inflows and subsequent peer-relative returns}
+\label{fig:returns}
+\includegraphics[width=0.69\linewidth]{figures/subsequent_performance.pdf}
+\par\medskip
+\begin{minipage}{0.96\linewidth}
+\footnotesize
+\textit{Notes.} The estimates show the change in forward peer-relative return for a one-percentage-point increase in current normalized net flow. The corresponding $p$-values are reported in Table~\ref{tab:returns}. The past and forward windows are in trading sessions.
+\end{minipage}
+\end{figure}
+
+\clearpage
+\section{A limitation of the lagged-flow instrument}
+\label{app:iv_exclusion}
+
+The daily IV model uses $\text{InFlow}_{i,t-2}$ as an
+instrument for $\text{InFlow}_{i,t-1}$. For the IV estimates
+to have a causal interpretation, flow at $t-2$ must affect
+subsequent flows only through flow at $t-1$, conditional on
+the controls and fixed effects. The first-stage $F$ statistic
+shows that the instrument predicts yesterday's flow, but it
+does not establish the exclusion restriction.
+
+This assumption may not hold if investors spread their
+investments over several trading days or if ETF share
+creations and redemptions occur with a delay. In either
+case, flow at $t-2$ may predict later flows independently
+of yesterday's flow. Persistent fund-specific demand or
+news may also generate this relationship. ETF fixed effects
+remove stable differences across funds, while category-by-day
+fixed effects remove common shocks within each category.
+However, neither accounts for unobserved demand shocks
+that persist within individual ETFs.
+
+To assess the plausibility of the exclusion restriction,
+we examine whether earlier flows retain predictive power
+after controlling for yesterday's flow. We regress each
+outcome on both $\text{InFlow}_{i,t-1}$ and
+$\text{InFlow}_{i,t-2}$, using the same 951,801 ETF-day
+observations, controls, and fixed effects as in
+Table~\ref{tab:iv}. We find that the coefficient on flow
+at $t-2$ is 0.0454 (SE = 0.0033) for current flow and
+0.6313 (SE = 0.0360) for cumulative flow over the next
+21 trading sessions.
+
+These positive coefficients suggest that yesterday's flow
+does not fully account for the relationship between earlier
+and subsequent flows. This raises concerns about the
+exclusion restriction. However, this is not a formal test
+of instrument validity because yesterday's flow may itself
+be endogenous. We therefore interpret the IV estimates as
+additional evidence of flow persistence rather than as
+estimates of a causal effect.
+
+
+\clearpage
+\section{Variable construction and regression slopes}
+\label{app:etf_formulas}
+\begingroup
+\edef\ETFsavedequation{\arabic{equation}}
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\ifdefined\theHequation
+  \renewcommand{\theHequation}{etfappendix.\thesection.\arabic{equation}}
+\fi
+\setstretch{1.10}
+
+\subsection{Peer benchmark and relative returns}
+\label{app:etf_benchmark}
+
+\paragraph{Daily benchmark.}
+Let $r_{it}$ denote ETF $i$'s daily return in decimal form and
+$A_{i,t-1}$ its assets under management (AUM) at the end of the
+previous trading session. Let $\mathcal{E}_{it}$ contain the eligible
+ETFs in the same Bloomberg investment category, excluding ETF $i$.
+The subset $\mathcal{P}_{it}\subseteq\mathcal{E}_{it}$ contains the
+peers that report returns on day $t$. We require
+\begin{equation}
+  |\mathcal{P}_{it}|\geq 2
+  \qquad\text{and}\qquad
+  \frac{\sum_{j\in\mathcal{P}_{it}} A_{j,t-1}}
+       {\sum_{j\in\mathcal{E}_{it}} A_{j,t-1}}
+  \geq 0.99 .
+  \label{eq:etf_coverage}
+\end{equation}
+We use prior-day AUM to calculate a weighted average of the returns
+reported by the remaining peers. The daily benchmark is
+\begin{equation}
+  r^{\mathrm{peer}}_{it}
+  =
+  \frac{\displaystyle\sum_{j\in\mathcal{P}_{it}} A_{j,t-1}\,r_{jt}}
+       {\displaystyle\sum_{j\in\mathcal{P}_{it}} A_{j,t-1}} .
+  \label{eq:etf_peer}
+\end{equation}
+
+\paragraph{Return windows.}
+We compound the ETF and benchmark returns separately and express
+their difference in percentage points. Past performance over the
+$h$ trading sessions ending on $t-1$ is
+\begin{equation}
+  \mathrm{Past}_{i,t}^{(h)}
+  =100\left[
+    \prod_{s=1}^{h}(1+r_{i,t-s})
+    -\prod_{s=1}^{h}(1+r^{\mathrm{peer}}_{i,t-s})
+  \right].
+  \label{eq:etf_past}
+\end{equation}
+Forward performance over the $f$ trading sessions beginning on $t+1$ is
+\begin{equation}
+  \mathrm{Future}_{i,t}^{(f)}
+  =100\left[
+    \prod_{s=1}^{f}(1+r_{i,t+s})
+    -\prod_{s=1}^{f}(1+r^{\mathrm{peer}}_{i,t+s})
+  \right].
+  \label{eq:etf_future}
+\end{equation}
+Both windows exclude the day on which we measure current flow.
+For $h=f=21$, the windows run from $t-21$ through $t-1$ and from
+$t+1$ through $t+21$. A value of $1$ means the ETF
+outperformed its peers by one percentage point over the window.
+The comparison does not adjust for differences in risk exposures.
+
+\paragraph{Extreme returns.}
+Let $q_p$ be the empirical $p$-quantile of the variable being
+winsorized. For an observation $x$, define
+\begin{equation}
+  W_{a,b}(x)=\min\{q_b,\max\{q_a,x\}\}, \qquad 0<a<b<1.
+  \label{eq:etf_winsor}
+\end{equation}
+Method A applies $W_{0.01,0.99}$ to each peer-relative return after
+compounding. Method B applies $W_{0.001,0.999}$ to daily returns
+before compounding. The two methods differ in both the cutoffs
+and the stage at which we apply them.
+
+\clearpage
+\subsection{Fund flows and changes in assets}
+\label{app:etf_flows}
+
+For period $\tau$, let $\mathcal{T}_{\tau}$ be its trading days and
+$b_{\tau}$ its first trading day. Let $D_{it}$ denote daily net dollar
+flow. We express total net flow over the period as a percentage
+of AUM at the close of day $b_{\tau}-1$. The resulting measure is
+\begin{equation}
+  \mathrm{InFlow}_{i,\tau}
+  =100\,\frac{\displaystyle\sum_{t\in\mathcal{T}_{\tau}}D_{it}}
+                 {A_{i,b_{\tau}-1}} .
+  \label{eq:etf_period_flow}
+\end{equation}
+This measure uses one denominator for the entire period. The
+21-session forward-flow outcome in the IV analysis sums daily
+flows, each scaled by its own prior-day AUM.
+
+In the robustness check for fund size, we use the change in log
+AUM through the previous trading day. This measure is
+\begin{equation}
+  \Delta\log A_{i,t-1}
+  =\log A_{i,t-1}-\log A_{i,t-2}
+  =\log\!\left(\frac{A_{i,t-1}}{A_{i,t-2}}\right).
+  \label{eq:etf_dlog_aum}
+\end{equation}
+
+\subsection{Interpreting the regression slopes}
+\label{app:etf_slopes}
+
+\paragraph{Flows and subsequent performance.}
+Write $P=\mathrm{Past}_{i,t}^{(h)}$, $F=\mathrm{InFlow}_{i,t}$, and
+$Y=\mathrm{Future}_{i,t}^{(f)}$. We estimate a common flow slope
+$\theta_2$ across all levels of past performance using the model
+\begin{equation}
+  Y=\alpha_i+\delta_t+\theta_1 P+\theta_2 F+\gamma'\mathrm{Controls}_{i,t-1}+u_{it}.
+  \label{eq:etf_common_slope}
+\end{equation}
+For $h=f=21$, the estimate $\widehat{\theta}_2=-0.0153$ implies
+that a one-percentage-point increase in normalized flow predicts
+a 1.53-basis-point decrease in the subsequent peer-relative return.
+
+In the interaction model, let $m(P,F)$ denote predicted forward
+performance holding the controls and fixed effects constant.
+The two slopes are
+\begin{equation}
+  \frac{\partial m(P,F)}{\partial F}=\beta_2+\beta_3 P,
+  \qquad
+  \frac{\partial m(P,F)}{\partial P}=\beta_1+\beta_3 F .
+  \label{eq:etf_slopes}
+\end{equation}
+Thus $\beta_2$ measures the flow slope when past relative performance
+is zero. A negative $\beta_3$ means the past-return slope falls as
+flow rises. Reversal at a given flow level requires
+$\beta_1+\beta_3 F<0$.
+
+\paragraph{Return chasing by credit quality.}
+Let $\beta_{\mathrm{HY}}$ and $\beta_{\mathrm{IG}}$ denote the
+past-return slopes in the flow regressions for high-yield and
+investment-grade ETFs. For each return window and method, we test
+$H_0:\beta_{\mathrm{HY}}=\beta_{\mathrm{IG}}$ using the Wald statistic
+\begin{equation}
+  W=\frac{(\widehat{\beta}_{\mathrm{HY}}-\widehat{\beta}_{\mathrm{IG}})^2}
+          {\widehat{\mathrm{Var}}\!\left(
+             \widehat{\beta}_{\mathrm{HY}}-\widehat{\beta}_{\mathrm{IG}}
+          \right)} .
+  \label{eq:etf_credit_wald}
+\end{equation}
+For the 21-session window under Method A, the estimated difference
+is $0.0355-0.0179=0.0176$ percentage points of daily net flow per
+percentage point of past relative return ($p=0.0118$).
+
+\setcounter{equation}{\ETFsavedequation}
+\endgroup
+
+\end{document}
